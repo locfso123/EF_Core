@@ -13,7 +13,7 @@ namespace EF_Core
     {    
         static void CreateDatabase()
         {
-            using (var dbcontext = new ProductDbContext())
+            using (var dbcontext = new ShopContext())
             {
                 string dbname = dbcontext.Database.GetDbConnection().Database;
                 Console.WriteLine(dbname);
@@ -31,7 +31,7 @@ namespace EF_Core
         }
         static void DropDatabase()
         {
-            using (var dbcontext = new ProductDbContext())
+            using (var dbcontext = new ShopContext())
             {
                 string dbname = dbcontext.Database.GetDbConnection().Database;
                 Console.WriteLine(dbname);
@@ -47,81 +47,92 @@ namespace EF_Core
                 }
             }
         }
-        static void InsertProduct()
+       static void InsertData()
         {
-            using (var dbcontext = new ProductDbContext())
+            using (var dbcontext = new ShopContext())
             {
-                var products = new object[] {
-                    new Product
+                var c1 = new Category()
                 {
-                    Name = "Product 3",
-                    Provider = "Provider 3"
-                },
+                    Name = "Dien thoai",
+                    Description = "Dien thoai di dong"
+                };
+                var c2 = new Category()
+                {
+                    Name = "Do uong",
+                    Description = "Ca loai do uong"
+                };
+                dbcontext.categories.Add(c1);
+                dbcontext.categories.Add(c2);
+                dbcontext.SaveChanges();
 
-                       new Product
+                var product1 = new Product
                 {
-                    Name = "Product 4",
-                    Provider = "Provider 4"
-                },
-                          new Product
+                    Name = "Iphone 14 Pro Max",
+                    Price = 30000000,
+                    CategId = 1
+                };
+                var product2 = new Product
                 {
-                    Name = "Product 5",
-                    Provider = "Provider 5"
-                }
-            };
-                dbcontext.AddRange(products);
-                var number_row = dbcontext.SaveChanges();
-                Console.WriteLine($"Da chen {number_row} du lieu.");
+                    Name = "Samsung",
+                    Price = 10000,
+                    CategId = 1
+                };
+                var product3 = new Product
+                {
+                    Name = "Ruou vang ABC",
+                    Price = 5000,
+                    CategId =2
+                };
+                var product4 = new Product
+                {
+                    Name = "Nokia Xyz",
+                    Price = 600000,
+                    CategId = 1
+                };
+                var product5 = new Product
+                {
+                    Name = "Cafe Xyz",
+                    Price = 700000,
+                    CategId = 2
+                };
+                var product6 = new Product
+                {
+                    Name = "Nuoc ngot",
+                    Price = 5000,
+                    CategId = 2
+                };
+                var product7 = new Product
+                {
+                    Name = "Bia",
+                    Price =600,
+                    CategId = 2
+                };
+                dbcontext.products.Add(product1);
+                dbcontext.products.Add(product2);
+                dbcontext.products.Add(product3);
+                dbcontext.products.Add(product4);
+                dbcontext.products.Add(product5);
+                dbcontext.SaveChanges();
             }
         }
-        static void ReadProduct()
+        static void Main(string[] args)
         {
-            using (var dbcontext = new ProductDbContext())
-            {
-                var qr = from p in dbcontext.products
-                           where p.ProductId>=3
-                         select p;
-                qr.ToList().ForEach(p => p.PrintInfo());
-            }
-        }
-        static void RenameProduct(int id, string newName)
-        {
-            using (var dbcontext = new ProductDbContext())
-            {
-                var product = dbcontext.products.FirstOrDefault(p => p.ProductId == id);
-                if (product != null)
-                {
-                    product.Name = newName;
-                    var number_row = dbcontext.SaveChanges();
-                    Console.WriteLine($"Da cap nhat {number_row} du lieu.");
-                }
-                else
-                {
-                    Console.WriteLine($"Khong tim thay san pham co ProductId {id}.");
-                }
-            }
-        }
+            DropDatabase();
+            CreateDatabase();
+            //InsertData();
 
-        static void DeleteProduct(int id)
-        {
-            using (var dbcontext = new ProductDbContext())
+            /*using (var dbcontext = new ShopContext())
             {
-                var product = dbcontext.products.FirstOrDefault(p => p.ProductId == id);
-                if (product != null)
-                {
-                    dbcontext.products.Remove(product);
-                    var number_row = dbcontext.SaveChanges();
-                    Console.WriteLine($"Da xoa {number_row} du lieu.");
-                }
-                else
-                {
-                    Console.WriteLine($"Khong tim thay san pham co ProductId {id}.");
-                }
-            }
-        }
-        static void Main(string[]   args)
-        {
-            ReadProduct();
+                var kq = from p in dbcontext.products
+                          join c in dbcontext.categories on p.CategId equals c.CategoryId
+                          select new { 
+                              ten =p.Name, 
+                              gia = p.Price, 
+                              danhmuc = c.Name};
+
+                kq.ToList().ForEach(p => Console.WriteLine(p));
+
+            }*/
         }
     }
 }

@@ -8,21 +8,35 @@ using System.Threading.Tasks;
 
 namespace EF_Core.Models
 {
-    [Table("product")]
-    internal class Product
+    //[Table("Product")]
+    public class Product
     {
-        [Key]
+        //[Key]
         public int ProductId { get; set; }
 
-        [Required]
-        [StringLength(50)]
+        //[Required]
+        //[StringLength(50)]
+        //[Column("Tensanpham", TypeName = "ntext")]
         public string Name { get; set; }
 
-        [StringLength(50)]
-        public string Provider { get; set; }
+        [Column(TypeName = "money")]
+        public decimal Price { get; set; }
+
+        public int? CategId { get; set; }
+        //[ForeignKey("CategId")]
+        //[Required]
+        public virtual Category Category { get; set; }
+
+
+        public int? CategId2 { get; set; }
+        //[ForeignKey("CategId2")]
+        ////[Required]
+        //[InverseProperty("Products")]
+        public virtual Category Category2 { get; set; }
+
         public void PrintInfo()
         {
-            Console.WriteLine($"ProductId: {ProductId}, Name: {Name}, Provider: {Provider}");
+            Console.WriteLine($"ProductId: {ProductId}, Name: {Name}, Price: {Price}");
         }
     }
 }
